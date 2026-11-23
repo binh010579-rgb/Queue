@@ -24,11 +24,13 @@
 // ============================================================
 // Node: một phần tử trong hàng đợi
 // ============================================================
+typedef int Item;    // kiểu dữ liệu của mỗi phần tử (mã đơn hàng)
+
 struct Node {
-    int orderId;     // mã đơn hàng
+    Item data;       // mã đơn hàng
     Node* next;      // trỏ tới node đứng sau nó trong hàng
-    Node(int id) {
-        orderId = id;
+    Node(Item val) {
+        data = val;
         next = nullptr;
     }
 };
@@ -39,13 +41,12 @@ struct Node {
 //   rear  = cuối hàng (người mới đến đứng sau)
 //   size  = số phần tử hiện có
 // ============================================================
-class Queue {
-private:
+struct Queue {
     Node* front;
     Node* rear;
     int size;
 
-public:
+    // Các thao tác của Queue:
     // Hàng mới tạo ra là hàng rỗng
     Queue() {
         front = nullptr;
@@ -92,7 +93,7 @@ public:
             return false;
         }
         Node* cu = front;              // nhớ node đầu hàng để lát nữa xóa
-        orderId = cu->orderId;         // lấy mã đơn ra
+        orderId = cu->data;         // lấy mã đơn ra
         front = front->next;           // front dời sang node kế tiếp
         if (front == nullptr) {
             rear = nullptr;            // vừa lấy phần tử cuối: rear cũng phải về nullptr
@@ -107,7 +108,7 @@ public:
         if (isEmpty()) {
             return false;
         }
-        orderId = front->orderId;
+        orderId = front->data;
         return true;
     }
 
