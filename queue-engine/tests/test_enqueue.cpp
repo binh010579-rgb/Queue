@@ -1,14 +1,3 @@
-// ============================================================
-// test_enqueue.cpp - Kiem thu ENQUEUE (TV1, du an BeautyStore)
-//
-// Moi test in PASS hoac FAIL, cuoi cung in tong ket.
-// Neu co test loi thi chuong trinh thoat voi ma 1.
-//
-// Bien dich va chay (tu thu muc queue-engine/):
-//   g++ -std=c++17 -Wall -Wextra -o test_enqueue tests/test_enqueue.cpp
-//   ./test_enqueue          (Windows PowerShell: .\test_enqueue)
-// ============================================================
-
 #include <iostream>
 #include <string>
 #include "../src/queue_engine.h"
